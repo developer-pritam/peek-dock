@@ -254,16 +254,21 @@ enum WindowUtil {
 
     // MARK: - Window Focus (called from WindowInfo.bringToFront)
 
+    /// Makes one window the key window of its app without raising the app's other windows: the pair of events the
+    /// window server sends when a window is clicked.
     static func makeKeyWindow(_ psn: inout ProcessSerialNumber, windowID: CGWindowID) {
         var bytes = [UInt8](repeating: 0, count: 0xf8)
-        bytes[0x04] = 0xF8
-        bytes[0x08] = 0x01
+        bytes[0x04] = 0xf8
         bytes[0x3a] = 0x10
-        withUnsafeMutableBytes(of: &bytes) { ptr in
-            ptr.storeBytes(of: UInt32(windowID), toByteOffset: 0x3c, as: UInt32.self)
+        withUnsafeBytes(of: UInt32(windowID)) { id in
+            for (offset, byte) in id.enumerated() { bytes[0x3c + offset] = byte }
         }
-        bytes.withUnsafeMutableBytes { rawPtr in
-            _ = SLPSPostEventRecordTo(&psn, rawPtr.baseAddress!.assumingMemoryBound(to: UInt8.self))
+        for offset in 0x20 ..< 0x30 { bytes[offset] = 0xff }
+        for phase: UInt8 in [0x01, 0x02] {
+            bytes[0x08] = phase
+            bytes.withUnsafeMutableBufferPointer { buffer in
+                _ = SLPSPostEventRecordTo(&psn, buffer.baseAddress!)
+            }
         }
     }
 }

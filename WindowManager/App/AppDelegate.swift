@@ -7,6 +7,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem?
     private var panelCoordinator: PreviewPanelCoordinator?
     private var dockObserver: DockObserver?
+    private var windowSwitcher: WindowSwitcher?
     private var welcomeWindowController: WelcomeWindowController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -25,6 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         setupStatusBar()
         setupPanelAndObserver()
         showWelcomeWindowIfNeeded()
+        Updater.shared.start()
 
         NotificationCenter.default.addObserver(
             self,
@@ -32,6 +34,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             name: .peekDockStatusBarVisibilityChanged,
             object: nil
         )
+    }
+
+    // MARK: - Reopen
+
+    /// Opening PeekDock again while it is running (Spotlight, Launchpad, Finder) shows its window. With the menu
+    /// bar icon hidden this is the only way back to the settings.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        showWelcomeWindow()
+        return false
     }
 
     // MARK: - Single-instance enforcement
@@ -95,9 +106,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
         menu.addItem(NSMenuItem(title: "PeekDock", action: nil, keyEquivalent: ""))
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Permissions & About…",
+        menu.addItem(withTitle: "Settings…",
                      action: #selector(showWelcomeWindow),
-                     keyEquivalent: "")
+                     keyEquivalent: ",")
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         statusItem?.menu = menu
@@ -125,5 +136,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let panel = PreviewPanelCoordinator()
         panelCoordinator = panel
         dockObserver = DockObserver(panelCoordinator: panel)
+        windowSwitcher = WindowSwitcher()
     }
 }

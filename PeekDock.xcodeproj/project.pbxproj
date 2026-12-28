@@ -16,9 +16,13 @@
 		6FE3DB5C518AB9214C03553B /* AXUIElement+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF5157880423D974F182ECA9 /* AXUIElement+Helpers.swift */; };
 		79DE638F8B438C1629BD3ADA /* ThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61D26548108EAC960703EE1B /* ThumbnailView.swift */; };
 		8625B08866702DFE90857B30 /* PreviewContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE892A653270898D540557E6 /* PreviewContentView.swift */; };
+		87D6E89FB7C0DF570B3A112C /* SwitcherWindowList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6D03004BD9BAC3B2AE1FA2 /* SwitcherWindowList.swift */; };
+		AA578AC89D7A1B99A38CC824 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEF7BB9DE5A13E741E2E9B3C /* Updater.swift */; };
 		B9B1A4AC4709B2BCC24753AA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DE31B64D557258ED480474FE /* Assets.xcassets */; };
+		BE55FFB03F72BCA3B71BBA65 /* SwitcherPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A631BB22C207F66759B71E5A /* SwitcherPanel.swift */; };
 		C4A447EA627A918793C4E4BD /* WindowInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66FD7A9717BFB85A475A2187 /* WindowInfo.swift */; };
 		C86A2D8EB62642EF8B188DD3 /* PreviewPanelCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB2D1893510612577C21831 /* PreviewPanelCoordinator.swift */; };
+		CCC887EF7808CC75EAC78F36 /* WindowSwitcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82F67DEDFE28835736C722FB /* WindowSwitcher.swift */; };
 		F82A449365591F14DCF7215D /* WindowUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BEF0C50BD29870EDC7A917E /* WindowUtil.swift */; };
 /* End PBXBuildFile section */
 
@@ -28,17 +32,21 @@
 		25A52280CED2F1A7885790A9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		2DD317C82731DC104294CA46 /* WelcomeWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeWindow.swift; sourceTree = "<group>"; };
 		4BB2D1893510612577C21831 /* PreviewPanelCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewPanelCoordinator.swift; sourceTree = "<group>"; };
+		4C6D03004BD9BAC3B2AE1FA2 /* SwitcherWindowList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitcherWindowList.swift; sourceTree = "<group>"; };
 		61D26548108EAC960703EE1B /* ThumbnailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailView.swift; sourceTree = "<group>"; };
 		66FD7A9717BFB85A475A2187 /* WindowInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowInfo.swift; sourceTree = "<group>"; };
 		781F1DB453085941089DBFA4 /* WindowManager.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WindowManager.entitlements; sourceTree = "<group>"; };
+		82F67DEDFE28835736C722FB /* WindowSwitcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowSwitcher.swift; sourceTree = "<group>"; };
 		96499A804E3A8769EBC45125 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		A03B62096E9005ED9643ED2D /* PeekDock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PeekDock.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2CAE9A4377C61B352489126 /* PrivateApis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivateApis.swift; sourceTree = "<group>"; };
+		A631BB22C207F66759B71E5A /* SwitcherPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitcherPanel.swift; sourceTree = "<group>"; };
 		A90D825231B4B4A449402337 /* DockUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockUtils.swift; sourceTree = "<group>"; };
 		AE892A653270898D540557E6 /* PreviewContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewContentView.swift; sourceTree = "<group>"; };
 		DE31B64D557258ED480474FE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E02654ED380354AE752E0BED /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		EF5157880423D974F182ECA9 /* AXUIElement+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AXUIElement+Helpers.swift"; sourceTree = "<group>"; };
+		FEF7BB9DE5A13E741E2E9B3C /* Updater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updater.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -48,6 +56,7 @@
 				DE31B64D557258ED480474FE /* Assets.xcassets */,
 				5C596F3A7B31ACFFBB88B440 /* App */,
 				288965EFC21F79442A45DE82 /* Extensions */,
+				D2DAA01C81F8ED8272B3B619 /* Switcher */,
 				BB8D9A3EFDC475887E3BD275 /* Utilities */,
 				380E91A321BA70B59B141249 /* Views */,
 				D948E2B722B8F4BBD3A82B1D /* WindowManagement */,
@@ -107,8 +116,19 @@
 				1DA20E1F39602B2EE5B4A668 /* DockObserver.swift */,
 				A90D825231B4B4A449402337 /* DockUtils.swift */,
 				A2CAE9A4377C61B352489126 /* PrivateApis.swift */,
+				FEF7BB9DE5A13E741E2E9B3C /* Updater.swift */,
 			);
 			path = Utilities;
+			sourceTree = "<group>";
+		};
+		D2DAA01C81F8ED8272B3B619 /* Switcher */ = {
+			isa = PBXGroup;
+			children = (
+				A631BB22C207F66759B71E5A /* SwitcherPanel.swift */,
+				4C6D03004BD9BAC3B2AE1FA2 /* SwitcherWindowList.swift */,
+				82F67DEDFE28835736C722FB /* WindowSwitcher.swift */,
+			);
+			path = Switcher;
 			sourceTree = "<group>";
 		};
 		D948E2B722B8F4BBD3A82B1D /* WindowManagement */ = {
@@ -198,9 +218,13 @@
 				8625B08866702DFE90857B30 /* PreviewContentView.swift in Sources */,
 				C86A2D8EB62642EF8B188DD3 /* PreviewPanelCoordinator.swift in Sources */,
 				055F2E08F4DFC7B09C557629 /* PrivateApis.swift in Sources */,
+				BE55FFB03F72BCA3B71BBA65 /* SwitcherPanel.swift in Sources */,
+				87D6E89FB7C0DF570B3A112C /* SwitcherWindowList.swift in Sources */,
 				79DE638F8B438C1629BD3ADA /* ThumbnailView.swift in Sources */,
+				AA578AC89D7A1B99A38CC824 /* Updater.swift in Sources */,
 				2DAC02F48E44012CE8639196 /* WelcomeWindow.swift in Sources */,
 				C4A447EA627A918793C4E4BD /* WindowInfo.swift in Sources */,
+				CCC887EF7808CC75EAC78F36 /* WindowSwitcher.swift in Sources */,
 				F82A449365591F14DCF7215D /* WindowUtil.swift in Sources */,
 				1409630A0348F214F9A8092F /* main.swift in Sources */,
 			);
@@ -217,14 +241,14 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 1.1.0;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
 				INFOPLIST_FILE = WindowManager/App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.4;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = in.developerpritam.peekdock;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.10;
@@ -358,14 +382,14 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 1.1.0;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
 				INFOPLIST_FILE = WindowManager/App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.4;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = in.developerpritam.peekdock;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.10;

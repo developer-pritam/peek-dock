@@ -12,13 +12,12 @@ Hover any app icon in the Dock and a floating panel appears showing live thumbna
 
 ## Features
 
-- **Hover to preview** — panel appears on Dock hover, disappears when you move away. No clicking required.
-- **Multi-window grid** — apps with many windows show a 4-column grid (up to 3 rows), with vertical scroll if needed.
-- **All window types** — shows on-screen, minimized, and off-screen windows (including windows on other Spaces).
-- **One-click focus** — click any thumbnail to bring that exact window to the front.
-- **Permissions dashboard** — a status window on every launch shows permission health and explains what each permission is for.
-- **Zero CPU at idle** — driven by Accessibility events, not mouse polling.
-- **Privacy first** — no network calls, no telemetry, no analytics. All thumbnail captures are in-memory only.
+- **Dock previews** — point at an app's Dock icon and a panel shows a live thumbnail of each of its windows. Click one to bring that exact window to the front.
+- **Option + Tab window switcher** — hold ⌥ Option and press Tab to go through every open window, like Alt + Tab on Windows. Release Option to switch. It includes minimized windows, hidden apps and windows on other Spaces, and can be turned off in Preferences.
+- **Close, minimize or full-screen** a window from its thumbnail.
+- **Minimized windows** appear in the preview, marked "Minimized" (both optional).
+- **Update check** — PeekDock looks for a new release once a day and installs it from Preferences. Can be turned off.
+- **Quiet** — driven by Accessibility events, not mouse polling. No telemetry, no account; the only request it makes is the update check to GitHub.
 
 ---
 
@@ -35,7 +34,7 @@ PeekDock needs exactly two permissions:
 
 | Permission | Why |
 |---|---|
-| **Accessibility** | Detects which Dock icon you are hovering using the macOS Accessibility API. Without this the preview panel cannot appear. |
+| **Accessibility** | Sees which Dock icon the pointer is over, brings a window forward, and reads Option + Tab. |
 | **Screen Recording** | Captures live thumbnail images of each window using Apple's ScreenCaptureKit. Frames are rendered in-memory and never saved or transmitted. |
 
 The app guides you through granting both on first launch.
@@ -44,13 +43,15 @@ The app guides you through granting both on first launch.
 
 ## Installation (pre-built)
 
-1. Download `PeekDock-<version>.zip` from the [Releases](../../releases) page.
+1. Download `PeekDock.zip` from [peekdock.developerpritam.in](https://peekdock.developerpritam.in) or the [Releases](../../releases) page.
 2. Unzip and drag **PeekDock.app** to `/Applications`.
-3. **Right-click → Open** on first launch to bypass the Gatekeeper warning (unsigned app).
-4. Grant Accessibility and Screen Recording permissions when prompted.
-5. A PeekDock icon appears in your menu bar. Hover any Dock icon to use it.
+3. Open it. macOS blocks the first launch of an app from outside the App Store: go to **System Settings → Privacy & Security** and click **Open Anyway**.
+4. Grant Accessibility and Screen Recording when prompted.
+5. Point at any Dock icon, or hold Option and press Tab.
 
-To uninstall: quit from the menu bar icon, then move `PeekDock.app` to Trash.
+Opening PeekDock again (Spotlight, Launchpad or Finder) shows its Settings window. To uninstall: quit it from Settings → Preferences, then move `PeekDock.app` to the Trash.
+
+After an update, macOS may ask for the two permissions again: switch PeekDock off and on in System Settings.
 
 ---
 
@@ -75,13 +76,14 @@ Build and run from Xcode (⌘R). Grant permissions when prompted.
 
 ```bash
 ./scripts/build-release.sh
-# Output: dist/PeekDock-1.0.zip
+# Output: dist/PeekDock-<version>.zip and dist/PeekDock.zip
 ```
 
 ### Regenerate app icon
 
 ```bash
-swift scripts/generate-icon.swift
+swift scripts/generate-icon.swift                 # writes the app icon set and the website icons
+swift scripts/generate-icon.swift --sheet out.png # the three designs side by side
 ```
 
 ---
@@ -97,22 +99,27 @@ PeekDock/
 │   ├── Utilities/
 │   │   ├── DockObserver.swift        # AXObserver on Dock process — hover detection
 │   │   ├── DockUtils.swift           # CoreDock orientation (bottom/left/right)
+│   │   ├── Updater.swift             # Update check against GitHub releases, in-place install
 │   │   └── PrivateApis.swift         # CGS, SkyLight, CoreDock private API declarations
 │   ├── WindowManagement/
 │   │   ├── WindowInfo.swift          # Window model + bringToFront()
 │   │   └── WindowUtil.swift          # SCK enumeration, thumbnail capture, cache
+│   ├── Switcher/
+│   │   ├── WindowSwitcher.swift      # Option + Tab: key tap, session, selection
+│   │   ├── SwitcherWindowList.swift  # Every open window, most recently used first
+│   │   └── SwitcherPanel.swift       # The grid, its layout and thumbnails
 │   ├── Views/
 │   │   ├── PreviewPanelCoordinator.swift  # NSPanel lifecycle + positioning
 │   │   ├── PreviewContentView.swift       # Grid layout of thumbnails
 │   │   ├── ThumbnailView.swift            # Single thumbnail cell
-│   │   └── WelcomeWindow.swift            # Permissions & about window
+│   │   └── WelcomeWindow.swift            # Settings window: permissions, preferences, how to use
 │   ├── Extensions/
 │   │   └── AXUIElement+Helpers.swift      # AX attribute wrappers
 │   └── Assets.xcassets/
 ├── docs/                             # GitHub Pages website
 ├── scripts/
 │   ├── build-release.sh              # Clean release build → zip
-│   └── generate-icon.swift           # Generates app icon PNGs programmatically
+│   └── generate-icon.swift           # Draws the app icon and the website icons
 └── project.yml                       # XcodeGen spec
 ```
 
@@ -144,12 +151,4 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 ---
 
-<br />
-
-> **A note on how this was built**
->
-> This project was built almost entirely with the assistance of [Claude Code](https://claude.ai/code) (Anthropic's AI coding agent). The architecture, all Swift source files, the SwiftUI views, private API integrations, the icon generator script, the landing page, and this README were written by AI with the developer steering direction and making product decisions.
->
-> This is an experiment in AI-assisted native macOS development. The code works, the patterns are real, and the private APIs are correctly used — but a significant portion of the credit belongs to the model that wrote it. That feels worth saying out loud.
->
-> Built by [Pritam](https://developerpritam.in) · [Buy me a coffee](https://developerpritam.in/donate)
+Built by [Pritam](https://developerpritam.in) · [Buy me a coffee](https://developerpritam.in/donate)

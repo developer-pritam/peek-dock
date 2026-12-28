@@ -17,8 +17,8 @@ struct ThumbnailView: View {
         VStack(spacing: 4) {
             ZStack(alignment: .topLeading) {
                 // ── Background ──
-                RoundedRectangle(cornerRadius: 8)
-                    .fill(Color(NSColor.windowBackgroundColor).opacity(0.6))
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(Color.primary.opacity(isHovered ? 0.1 : 0.05))
                     .frame(width: thumbnailWidth, height: thumbnailHeight)
 
                 // ── Screenshot or placeholder ──
@@ -45,10 +45,12 @@ struct ThumbnailView: View {
                         Spacer()
                         HStack {
                             Spacer()
-                            Label("Minimized", systemImage: "minus.circle.fill")
-                                .font(.caption2)
-                                .padding(4)
-                                .background(.ultraThinMaterial, in: Capsule())
+                            Text("Minimized")
+                                .font(.system(size: 10, weight: .medium))
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(Color(nsColor: .windowBackgroundColor).opacity(0.92),
+                                            in: RoundedRectangle(cornerRadius: 4, style: .continuous))
                                 .padding(6)
                         }
                     }
@@ -69,22 +71,18 @@ struct ThumbnailView: View {
                         }
                     }
                     .padding(6)
-                    .transition(.opacity.animation(.easeInOut(duration: 0.12)))
                 }
             }
             .frame(width: thumbnailWidth, height: thumbnailHeight)
             .overlay(
-                RoundedRectangle(cornerRadius: 8)
-                    .stroke(isHovered ? Color.accentColor : Color.clear, lineWidth: 2.5)
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .strokeBorder(isHovered ? Color.accentColor : Color.primary.opacity(0.1), lineWidth: isHovered ? 2.5 : 0.5)
             )
-            .shadow(radius: isHovered ? 8 : 3)
-            .scaleEffect(isHovered ? 1.04 : 1.0)
-            .animation(.spring(response: 0.2, dampingFraction: 0.7), value: isHovered)
 
             // ── Window title ──
             Text(window.windowName ?? "Untitled")
-                .font(.system(size: 11, weight: .medium))
-                .foregroundColor(.secondary)
+                .font(.system(size: 11, weight: isHovered ? .semibold : .regular))
+                .foregroundColor(isHovered ? .primary : .secondary)
                 .lineLimit(1)
                 .truncationMode(.middle)
                 .frame(width: thumbnailWidth)
@@ -102,24 +100,18 @@ private struct WindowActionButton: View {
     let color: Color
     let action: () -> Void
 
-    @State private var isHovered = false
-
     var body: some View {
         Button(action: action) {
             ZStack {
                 Circle()
                     .fill(color)
+                    .overlay(Circle().strokeBorder(Color.black.opacity(0.15), lineWidth: 0.5))
                     .frame(width: 16, height: 16)
-                    .shadow(color: color.opacity(0.4), radius: isHovered ? 4 : 0)
-
                 Image(systemName: icon)
                     .font(.system(size: 7, weight: .black))
-                    .foregroundColor(Color.black.opacity(isHovered ? 0.7 : 0))
+                    .foregroundColor(Color.black.opacity(0.6))
             }
         }
         .buttonStyle(.plain)
-        .scaleEffect(isHovered ? 1.15 : 1.0)
-        .animation(.spring(response: 0.15, dampingFraction: 0.6), value: isHovered)
-        .onHover { isHovered = $0 }
     }
 }

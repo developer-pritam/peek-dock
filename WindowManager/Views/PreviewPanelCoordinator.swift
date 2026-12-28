@@ -27,7 +27,7 @@ final class PreviewPanelCoordinator: NSPanel {
         level = .statusBar
         isOpaque = false
         backgroundColor = .clear
-        hasShadow = false
+        hasShadow = true
         isMovableByWindowBackground = false
         collectionBehavior = [.canJoinAllSpaces, .transient, .fullScreenAuxiliary]
         hidesOnDeactivate = false
@@ -123,6 +123,7 @@ final class PreviewPanelCoordinator: NSPanel {
             mouseLocation: mouseLocation
         )
         setFrame(CGRect(origin: position, size: fittingSize), display: true)
+        invalidateShadow()
     }
 
     func scheduleHide() {

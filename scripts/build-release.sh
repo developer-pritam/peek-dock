@@ -94,6 +94,8 @@ xcodebuild \
     CODE_SIGNING_REQUIRED=NO \
     CURRENT_PROJECT_VERSION="$VERSION" \
     MARKETING_VERSION="$VERSION" \
+    ARCHS="arm64 x86_64" \
+    ONLY_ACTIVE_ARCH=NO \
     build \
     2>&1 | tee "$BUILD_LOG" | grep -E "^(error:|warning:|note:|.*BUILD (SUCCEEDED|FAILED))" || true
 

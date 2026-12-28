@@ -110,13 +110,12 @@ struct PreviewContentView: View {
                                   + 10 + 12)  // 10 top + 12 bottom scroll padding
             }
         }
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .background(PanelBackground())
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 14)
-                .stroke(Color.primary.opacity(0.08), lineWidth: 1)
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(Color.primary.opacity(0.14), lineWidth: 1)
         )
-        .shadow(color: .black.opacity(0.3), radius: 20, x: 0, y: 8)
         .frame(width: panelWidth)
         .onHover { inside in
             if inside { onMouseEntered() } else { onMouseExited() }
